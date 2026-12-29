@@ -6,7 +6,8 @@ Cleaning a 32-row workout dataset (Duration, Date, Pulse, Maxpulse, Calories) wi
 - Shape: 32 rows × 5 columns
 - Missing values: 1 blank Date (row 22), 2 blank Calories values
 - Date issues: dates were wrapped in quote marks, and one was written without slashes (`20201226`)
-
+- Source file: `data week 3.csv`
+  
 ## Cleaning steps
 1. **Dates:** Removed the quote marks and converted the column to `datetime`. Dates in the `YYYY/MM/DD` format were parsed first, and any remaining `YYYYMMDD` values were parsed with a second format so they weren't lost.
 2. **Missing date:** The blank date in row 22 was filled with **2020-12-22**. It sits between its neighbours, 2020-12-21 (row 21) and 2020-12-23 (row 23), and the dates before and after it follow a one-day sequence.
