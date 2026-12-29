@@ -25,5 +25,5 @@ Cleaning a 32-row workout dataset (Duration, Date, Pulse, Maxpulse, Calories) wi
 - Missing values: 0 in every column
 
 ## Files
-- [Notebook](week3_cleaning.ipynb): full Python code
-- [Cleaned data](cleaned.csv): the cleaned dataset
+- [Notebook](Skill_Nexis_Intern_Module_week_3.ipynb): full Python code
+- [Cleaned data](cleaned%20week%203.csv): the cleaned dataset (32 rows × 8 columns)
