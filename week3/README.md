@@ -10,11 +10,11 @@ Cleaning a workout dataset (Duration, Date, Pulse, Maxpulse, Calories) with Pand
 
 ## Cleaning steps
 1. **Dates:** Removed the quote marks and converted the column to `datetime`. Dates in the `YYYY/MM/DD` format were parsed first, and any remaining `YYYYMMDD` values were parsed with a second format so they weren't lost.
-2. **Missing date:** The blank date in row 22 was filled with **2020-12-22**. It sits between its neighbours, 2020-12-21 (row 21) and 2020-12-23 (row 23), and the dates before and after it follow a one-day sequence.
-3. **Missing calories:** The two blank values were filled with the median of the available values, **300.0**.
-4. **Duplicates:** Removed one exact duplicate row (2020-12-12). Rows 11 and 12 were identical in every column, so one copy was kept.
+2. **Missing date:** The blank date in row 22 was filled with **2020-12-22**, the day between its neighbours (2020-12-21 and 2020-12-23).
+3. **Duplicates:** Removed one exact duplicate row (2020-12-12). Rows 11 and 12 were identical in every column, so one copy was kept.
+4. **Missing calories:** The two blank values were filled with the median of the cleaned data, **300.0**.
 5. **Filtering:** Kept rows where Duration and Pulse are greater than 0. This removed no rows and does not catch the issues listed under Data quality.
-
+   
 ## New columns
 - `Calories_per_min`: Calories divided by Duration, rounded to 2 decimals
 - `Pulse_range`: Maxpulse minus Pulse
