@@ -24,10 +24,14 @@ These are flagged in the data quality section. The column definitions for Pulse 
 1. **Dates:** Removed the quote marks and converted the column to `datetime`. Dates in the `YYYY/MM/DD` format were parsed first, and the remaining `YYYYMMDD` values were parsed with a second format.
 2. **Missing date:** The blank date in row 22 was filled with **2020-12-22**, the day between its neighbours (2020-12-21 in row 21 and 2020-12-23 in row 23). Before filling it, the gap across that row was hidden, since the blank value produced `NaT` and pandas skipped the gaps on both sides. After filling it, every gap between consecutive dates is one day, except the 0-day gap from the duplicate 2020-12-12.
 3. **Duplicates:** Removed one exact duplicate row (2020-12-12). Rows 11 and 12 were identical in every column, so one copy was kept.
-4. **Missing calories:** The two blank values were filled with the median of the cleaned data, **300.0**. The median was first calculated before the duplicate was removed, which gave 291.2. Removing the duplicate first gave 300.0, so the duplicate removal was moved before the calorie fill.
+4. **Missing calories:** The two blank values were filled with the median of the cleaned data, **300.0**. The duplicate was removed first, so the median reflects each session once. (Counting the duplicate would have given a median of 291.2.)
 5. **Filtering:** Kept rows where Duration and Pulse are greater than 0. This removed no rows and does not catch the issues listed under Data quality.
 
 ## New columns
 - `Calories_per_min`: Calories divided by Duration, rounded to 2 decimals
 - `Pulse_range`: Maxpulse minus Pulse
 - `High_intensity`: True if Maxpulse is
+
+## Files
+- [Notebook](Skill_Nexis_Intern_Module_week_3.ipynb): full Python code
+- [Cleaned data](cleaned%20week%203.csv): the cleaned dataset (31 rows × 8 columns)
