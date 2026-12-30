@@ -30,7 +30,17 @@ These are flagged in the data quality section. The column definitions for Pulse 
 ## New columns
 - `Calories_per_min`: Calories divided by Duration, rounded to 2 decimals
 - `Pulse_range`: Maxpulse minus Pulse
-- `High_intensity`: True if Maxpulse is
+- `High_intensity`: True if Maxpulse is 150 or above, otherwise False
+
+## Final result
+- Shape: 31 rows × 8 columns
+- Missing values: 0 in every column
+
+## Flagged issues (not changed)
+- **2020-12-08 (Duration = 450):** This may be a data-entry error, likely a typo for 45, but the value was left unchanged. It lowers this row's Calories_per_min to 0.56.
+- **2020-12-23 (Pulse > Maxpulse):** If Maxpulse is the peak heart rate during the session, Pulse should not exceed it, which would make `Pulse_range` (-29) impossible. The values may be swapped or mistyped, but this could not be confirmed from the file. Left unchanged.
+
+These should be checked against the original source file, and the column definitions confirmed, before the data is used for analysis.
 
 ## Files
 - [Notebook](Skill_Nexis_Intern_Module_week_3.ipynb): full Python code
