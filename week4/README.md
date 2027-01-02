@@ -42,7 +42,7 @@ File: `Skill_Nexis_Week_4_Dashboard.pbix`. Screenshot: `dashboard screenshot.png
 The dashboard calculates three extra fields that are not stored in the CSV: Discount % (Discounts ÷ Gross Sales), COGS per unit (COGS ÷ Units Sold), and Sale price per unit (Gross Sales ÷ Units Sold). Profit Margin % is a measure: Profit ÷ Sales × 100.
 
 ## Files
-- [Notebook](Skill_Nexis_Week_4_Cleaning.ipynb): cleaning and analysis code
+- [Notebook](Skill_Nexis_week_4.ipynb): cleaning and analysis code
 - [Cleaned data](cleaned%20week%204.csv): the cleaned dataset (700 rows × 16 columns)
 - [Dashboard](Skill_Nexis_Week_4_Dashboard.pbix): Power BI file (download to open)
 - [Dashboard screenshot](dashboard%20screenshot.png): preview of the dashboard
